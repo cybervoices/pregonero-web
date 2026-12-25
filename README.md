@@ -1,6 +1,6 @@
 # pregonero-web
 
-Web pública de pregonero: resúmenes automáticos de pódcast de ciberseguridad e IA, en español e inglés.
+Web pública de CyberVoices (www.cybervoices.net), generada por pregonero: resúmenes automáticos de pódcast de ciberseguridad e IA, en español e inglés.
 
 - **Contenido** (`content/es`, `content/en`): lo escribe la etapa `publicacion` de pregonero desde un
   servidor casero y lo sube con `git push`. No se edita a mano.

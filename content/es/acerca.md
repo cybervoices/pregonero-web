@@ -5,8 +5,8 @@ hidemeta: true
 ShowReadingTime: false
 ---
 
-**Pregonero** escucha por mí una lista de pódcast de ciberseguridad e inteligencia artificial y los resume en español.
-Todo el proceso corre en casa: la transcripción (Whisper) y los resúmenes los hace un modelo de IA local, sin servicios en la nube.
+**CyberVoices** resume una lista de pódcast de ciberseguridad e inteligencia artificial, en español y en inglés.
+Lo hace *pregonero*, un sistema que corre en casa: la transcripción (Whisper) y los resúmenes los hace un modelo de IA local, sin servicios en la nube.
 
 - Cada **ficha de episodio** enlaza al episodio original. Si te interesa, escúchalo: el mérito es de sus autores.
 - El **boletín diario** junta las noticias que se repiten entre pódcast.

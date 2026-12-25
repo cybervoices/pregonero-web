@@ -5,8 +5,8 @@ hidemeta: true
 ShowReadingTime: false
 ---
 
-**Pregonero** listens to a list of cybersecurity and artificial intelligence podcasts and summarises them.
-Everything runs at home: transcription (Whisper) and summaries are done by a local AI model, with no cloud services.
+**CyberVoices** summarises a list of cybersecurity and artificial intelligence podcasts, in Spanish and English.
+It is built by *pregonero*, a system that runs at home: transcription (Whisper) and summaries are done by a local AI model, with no cloud services.
 
 - Every **episode page** links to the original episode. If it interests you, listen to it: the credit goes to its authors.
 - The **daily bulletin** merges news repeated across podcasts.

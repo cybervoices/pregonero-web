@@ -1,8 +1,8 @@
-# Web pública de pregonero. Hugo la construye en GitHub Actions (.github/workflows/hugo.yaml).
+# Web pública de CyberVoices (la genera pregonero). Hugo la construye en GitHub Actions (.github/workflows/hugo.yaml).
 # El contenido (content/) lo escribe la etapa «publicacion» de pregonero desde oraculo: no se edita a mano.
 
 baseURL = "https://example.org/"   # en Actions se sustituye por el dominio configurado en Pages
-title = "Pregonero"
+title = "CyberVoices"
 theme = "PaperMod"
 timeZone = "Europe/Madrid"
 defaultContentLanguage = "es"
@@ -28,6 +28,11 @@ enableEmoji = false
 
 [params]
   env = "production"
+  images = ["og.png"]              # imagen por defecto al compartir un enlace
+  [params.label]
+    text = "CyberVoices"
+    icon = "logo.png"              # está en static/: el navegador reduce el de 128 px y se ve nítido
+    iconHeight = 36
   defaultTheme = "auto"
   ShowReadingTime = true
   ShowBreadCrumbs = true
@@ -45,11 +50,13 @@ enableEmoji = false
     label = "Español"
     locale = "es-ES"
     weight = 1
-    title = "Pregonero"
+    title = "CyberVoices"
     [languages.es.params]
       description = "Resúmenes automáticos en español de pódcast de ciberseguridad e inteligencia artificial."
+      [languages.es.params.footer]
+        text = "Resúmenes escritos por una IA local: pueden contener errores, consulta siempre la fuente"
       [languages.es.params.homeInfoParams]
-        Title = "Pregonero"
+        Title = "CyberVoices"
         Content = "Resúmenes diarios y semanales de pódcast de ciberseguridad e IA, escritos por una IA local. Cada resumen enlaza al episodio original."
     [[languages.es.menus.main]]
       name = "Boletines"
@@ -81,11 +88,13 @@ enableEmoji = false
     label = "English"
     locale = "en-US"
     weight = 2
-    title = "Pregonero"
+    title = "CyberVoices"
     [languages.en.params]
       description = "Automatic summaries of cybersecurity and AI podcasts."
+      [languages.en.params.footer]
+        text = "Summaries written by a local AI: they may contain errors, always check the source"
       [languages.en.params.homeInfoParams]
-        Title = "Pregonero"
+        Title = "CyberVoices"
         Content = "Daily and weekly summaries of cybersecurity and AI podcasts, written by a local AI. Every summary links to the original episode."
     [[languages.en.menus.main]]
       name = "Bulletins"
