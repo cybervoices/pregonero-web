@@ -1,0 +1,113 @@
+# Web pública de pregonero. Hugo la construye en GitHub Actions (.github/workflows/hugo.yaml).
+# El contenido (content/) lo escribe la etapa «publicacion» de pregonero desde oraculo: no se edita a mano.
+
+baseURL = "https://example.org/"   # en Actions se sustituye por el dominio configurado en Pages
+title = "Pregonero"
+theme = "PaperMod"
+timeZone = "Europe/Madrid"
+defaultContentLanguage = "es"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+enableEmoji = false
+
+[pagination]
+  pagerSize = 20
+
+[taxonomies]
+  podcast = "podcasts"
+  seccion = "secciones"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]   # JSON: índice para el buscador
+
+[markup.goldmark.renderer]
+  unsafe = false                   # el HTML crudo que cuele un modelo no se pinta
+
+[caches.images]
+  dir = ":cacheDir/images"
+
+[params]
+  env = "production"
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowBreadCrumbs = true
+  ShowPostNavLinks = true
+  ShowRssButtonInSectionTermList = true
+  hideFooter = false
+  [params.fuseOpts]
+    keys = ["title", "summary", "content"]
+    threshold = 0.3
+    ignoreLocation = true
+
+[languages]
+  [languages.es]
+    contentDir = "content/es"
+    label = "Español"
+    locale = "es-ES"
+    weight = 1
+    title = "Pregonero"
+    [languages.es.params]
+      description = "Resúmenes automáticos en español de pódcast de ciberseguridad e inteligencia artificial."
+      [languages.es.params.homeInfoParams]
+        Title = "Pregonero"
+        Content = "Resúmenes diarios y semanales de pódcast de ciberseguridad e IA, escritos por una IA local. Cada resumen enlaza al episodio original."
+    [[languages.es.menus.main]]
+      name = "Boletines"
+      pageRef = "/boletines"
+      weight = 10
+    [[languages.es.menus.main]]
+      name = "Semanales"
+      pageRef = "/semanales"
+      weight = 20
+    [[languages.es.menus.main]]
+      name = "Pódcast"
+      pageRef = "/podcasts"
+      weight = 30
+    [[languages.es.menus.main]]
+      name = "Archivo"
+      pageRef = "/archivo"
+      weight = 40
+    [[languages.es.menus.main]]
+      name = "Buscar"
+      pageRef = "/buscar"
+      weight = 50
+    [[languages.es.menus.main]]
+      name = "Acerca de"
+      pageRef = "/acerca"
+      weight = 60
+
+  [languages.en]
+    contentDir = "content/en"
+    label = "English"
+    locale = "en-US"
+    weight = 2
+    title = "Pregonero"
+    [languages.en.params]
+      description = "Automatic summaries of cybersecurity and AI podcasts."
+      [languages.en.params.homeInfoParams]
+        Title = "Pregonero"
+        Content = "Daily and weekly summaries of cybersecurity and AI podcasts, written by a local AI. Every summary links to the original episode."
+    [[languages.en.menus.main]]
+      name = "Bulletins"
+      pageRef = "/boletines"
+      weight = 10
+    [[languages.en.menus.main]]
+      name = "Weekly"
+      pageRef = "/semanales"
+      weight = 20
+    [[languages.en.menus.main]]
+      name = "Podcasts"
+      pageRef = "/podcasts"
+      weight = 30
+    [[languages.en.menus.main]]
+      name = "Archive"
+      pageRef = "/archivo"
+      weight = 40
+    [[languages.en.menus.main]]
+      name = "Search"
+      pageRef = "/buscar"
+      weight = 50
+    [[languages.en.menus.main]]
+      name = "About"
+      pageRef = "/acerca"
+      weight = 60
