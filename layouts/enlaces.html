@@ -1,0 +1,68 @@
+{{- /* Página «enlace en la bio» de Instagram (/enlaces/). Página suelta, sin el armazón de PaperMod: pensada
+       para el móvil, sin seguimiento ni recursos de fuera. Los botones del último boletín y del último semanal
+       los calcula Hugo en cada construcción, así que siempre apuntan a lo más reciente. */ -}}
+<!doctype html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.Title }} · {{ .Title }}</title>
+<meta name="description" content="{{ .Description }}">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#220733">
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<meta property="og:title" content="{{ site.Title }}">
+<meta property="og:description" content="{{ .Description }}">
+<meta property="og:image" content="{{ "og.png" | absURL }}">
+<style>
+  :root { --acento: #d68dff; --texto: #f6f1fc; --suave: #c9bde0; }
+  * { box-sizing: border-box; }
+  html { background: #0e0518; }
+  body { margin: 0; min-height: 100vh; color: var(--texto);
+         font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: radial-gradient(120% 60% at 85% 0%, #6b1f8f 0%, rgba(107, 31, 143, 0) 60%),
+                     linear-gradient(180deg, #34125a 0%, #0e0518 100%) fixed; }
+  main { max-width: 480px; margin: 0 auto; padding: 40px 20px 32px; text-align: center; }
+  .logo { width: 96px; height: 96px; }
+  h1 { font-size: 1.7rem; margin: 10px 0 4px; letter-spacing: -0.01em; }
+  .lema { color: var(--suave); margin: 0 auto 28px; max-width: 30ch; }
+  nav { display: grid; gap: 12px; }
+  a.boton { display: block; padding: 15px 18px; border-radius: 14px; text-decoration: none; color: var(--texto);
+            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); font-weight: 600; }
+  a.boton:hover, a.boton:focus-visible { background: rgba(255, 255, 255, 0.16); outline: none; }
+  a.boton small { display: block; font-weight: 400; color: var(--suave); font-size: 0.85rem; margin-top: 2px; }
+  a.principal { background: var(--acento); color: #1d0a30; border-color: var(--acento); }
+  a.principal small { color: #3d1a5c; }
+  a.principal:hover, a.principal:focus-visible { background: #e3aaff; }
+  .pronto { padding: 15px 18px; border-radius: 14px; border: 1px dashed var(--acento); color: var(--suave); }
+  footer { color: var(--suave); font-size: 0.8rem; margin-top: 32px; opacity: 0.85; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="{{ "logo.png" | relURL }}" alt="" width="96" height="96">
+  <h1>{{ site.Title }}</h1>
+  <p class="lema">{{ .Description }}</p>
+  <nav>
+    {{- $boletines := site.GetPage "/boletines" }}
+    {{- range first 1 $boletines.Pages.ByDate.Reverse }}
+    <a class="boton principal" href="{{ .RelPermalink }}">Último boletín<small>{{ .Date | time.Format ":date_long" }}</small></a>
+    {{- else }}
+    <div class="pronto">{{ .Params.pronto | default "Muy pronto, el primer boletín" }}</div>
+    {{- end }}
+    {{- with site.GetPage "/semanales" }}{{ range first 1 .Pages.ByDate.Reverse }}
+    <a class="boton" href="{{ .RelPermalink }}">Resumen de la semana<small>{{ .Title }}</small></a>
+    {{- end }}{{ end }}
+    <a class="boton" href="{{ $boletines.RelPermalink }}">Todos los boletines</a>
+    <a class="boton" href="{{ "buscar/" | relLangURL }}">Buscar una noticia</a>
+    {{- with site.Home.AllTranslations }}{{ range . }}{{ if ne .Language.Lang site.Language.Lang }}
+    <a class="boton" href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}">Read it in English</a>
+    {{- end }}{{ end }}{{ end }}
+    <a class="boton" href="{{ "index.xml" | relLangURL }}">RSS<small>para tu lector de noticias</small></a>
+    <a class="boton" href="{{ "acerca/" | relLangURL }}">Qué es CyberVoices</a>
+  </nav>
+  <footer>{{ .Params.aviso }}</footer>
+</main>
+</body>
+</html>
