@@ -35,6 +35,11 @@
   a.principal { background: var(--acento); color: #1d0a30; border-color: var(--acento); }
   a.principal small { color: #3d1a5c; }
   a.principal:hover, a.principal:focus-visible { background: #e3aaff; }
+  .redes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -12px 0 26px; padding: 0;
+           list-style: none; }
+  .redes a { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: 600;
+             color: var(--texto); text-decoration: none; border: 1px solid rgba(214, 141, 255, 0.55); }
+  .redes a:hover, .redes a:focus-visible { background: rgba(214, 141, 255, 0.18); outline: none; }
   .pronto { padding: 15px 18px; border-radius: 14px; border: 1px dashed var(--acento); color: var(--suave); }
   footer { color: var(--suave); font-size: 0.8rem; margin-top: 32px; opacity: 0.85; }
 </style>
@@ -44,6 +49,15 @@
   <img class="logo" src="{{ "logo.png" | relURL }}" alt="" width="96" height="96">
   <h1>{{ site.Title }}</h1>
   <p class="lema">{{ .Description }}</p>
+  {{- /* Redes: las de «redes» en enlaces.md que tengan dirección. rel="me" sirve para verificar el perfil
+         en Mastodon y similares. Solo texto: sin logotipos de las marcas. */}}
+  {{- with where .Params.redes "url" "!=" "" }}
+  <ul class="redes" aria-label="Síguenos">
+    {{- range . }}
+    <li><a href="{{ .url }}" rel="me noopener">{{ .nombre }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
   <nav>
     {{- $boletines := site.GetPage "/boletines" }}
     {{- range first 1 $boletines.Pages.ByDate.Reverse }}
