@@ -15,3 +15,7 @@ It is built by *pregonero*, a system that runs at home: transcription (Whisper) 
 The texts are written by an AI and **may contain errors**. Before acting on a vulnerability or a news story, check the original source.
 
 No transcripts or audio are published: only summaries linking to the original.
+
+To know how many people read the site we use [GoatCounter](https://www.goatcounter.com), an open-source visit
+counter **without cookies** that does not identify or track anyone: it only counts page views, which site you came
+from and your approximate country.

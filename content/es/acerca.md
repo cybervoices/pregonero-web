@@ -15,3 +15,7 @@ Lo hace *pregonero*, un sistema que corre en casa: la transcripción (Whisper) y
 Los textos los escribe una IA y **pueden contener errores**. Antes de actuar sobre una vulnerabilidad o una noticia, consulta la fuente original.
 
 No se publican transcripciones ni audio: solo resúmenes con enlace al original.
+
+Para saber cuánta gente lee la web usamos [GoatCounter](https://www.goatcounter.com), un contador de visitas de
+código abierto **sin cookies** que no identifica ni sigue a nadie: solo cuenta páginas vistas, de qué web llegas y
+el país aproximado.

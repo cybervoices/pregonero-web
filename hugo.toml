@@ -28,6 +28,10 @@ enableEmoji = false
 
 [params]
   env = "production"
+  # Estadísticas de visitas con GoatCounter (sin cookies). «goatcounter» es el código del sitio en goatcounter.com
+  # (https://<código>.goatcounter.com); vacío = sin estadísticas. Solo cuenta en la web real, no en el ensayo.
+  goatcounter = "cybervoices"
+  goatcounterWeb = "https://www.cybervoices.net/"
   images = ["og.png"]              # imagen por defecto al compartir un enlace
   [params.label]
     text = "CyberVoices"

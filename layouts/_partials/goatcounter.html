@@ -1,0 +1,8 @@
+{{- /* Contador de visitas de GoatCounter: sin cookies ni identificadores. Solo en la web real (no en el ensayo
+       interno ni en local), y solo si hugo.toml tiene el código del sitio. Los bots no ejecutan JavaScript, así
+       que esto cuenta personas. */ -}}
+{{- with site.Params.goatcounter }}
+{{- if eq site.BaseURL site.Params.goatcounterWeb }}
+<script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{{- end }}
+{{- end }}
